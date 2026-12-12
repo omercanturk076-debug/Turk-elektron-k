@@ -1,47 +1,158 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050f1d">
-<title>Türk Elektronik | Akıllı Güvenlik Sistemleri</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07152b">
+<title>Türk Elektronik | Güvenlikte Doğru Adres</title>
+<meta name="description" content="Türk Elektronik güvenlik kamera sistemleri, alarm ve elektronik çözümler.">
 <style>
-:root{--bg:#050f1d;--surface:#0a1c30;--surface2:#0e2944;--blue:#1595ff;--cyan:#39d7f2;--white:#f4f9ff;--muted:#a7bad0;--line:#24415e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}a{text-decoration:none;color:inherit}.container{width:min(1160px,92%);margin:auto}
-header{position:sticky;top:0;z-index:50;background:#050f1df2;border-bottom:1px solid #1c3650;backdrop-filter:blur(14px)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1px}.brand-logo{display:block;width:300px;height:auto;max-height:66px;object-fit:contain}.brand-mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#168cff,#4ee0ef);display:grid;place-items:center;color:#041321;font-size:25px;box-shadow:0 0 28px #168cff55}.brand small{display:block;color:#91a9c2;font-size:10px;letter-spacing:4px;margin-top:3px}.navlinks{display:flex;gap:27px;color:#c5d4e4;font-size:14px}.navlinks a:hover{color:var(--cyan)}.call{padding:13px 20px;border-radius:12px;background:linear-gradient(110deg,#1595ff,#40d8eb);color:#041321;font-weight:900}
-.hero{min-height:630px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 48%,#0c4b7a70,transparent 40%),linear-gradient(110deg,#061323 10%,#071b30 58%,#061323)}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,black,transparent)}.hero-inner{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:45px;padding:70px 0}.tag{color:#4bdcf2;font-size:12px;letter-spacing:3px;font-weight:bold}.tag:before{content:"";display:inline-block;width:23px;height:2px;background:#40d9f1;vertical-align:middle;margin-right:10px}.hero h1{font-size:clamp(42px,5.2vw,68px);line-height:1.03;letter-spacing:-2px;margin:20px 0}.hero h1 em{font-style:normal;color:#35d2ef}.hero p{color:#aec1d5;font-size:17px;line-height:1.8;max-width:520px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:29px}.primary,.secondary{padding:15px 22px;border-radius:10px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}.primary{background:linear-gradient(100deg,#168cff,#3bd4ed);color:#031321;box-shadow:0 12px 30px #168cff3b}.secondary{border:1px solid #50708e;color:#eaf6ff}.checks{display:flex;gap:22px;flex-wrap:wrap;color:#c4d5e5;font-size:13px;margin-top:29px}.checks span:before{content:"✓";color:#4ce1a0;font-weight:bold;margin-right:8px}
-.hero-visual{height:430px;position:relative;display:grid;place-items:center}.halo{position:absolute;width:340px;height:340px;border-radius:50%;background:#087fe844;filter:blur(65px)}.monitor{position:relative;width:100%;max-width:500px;border:1px solid #3cbcf477;border-radius:24px;padding:15px;background:linear-gradient(145deg,#123452,#071625);box-shadow:0 28px 80px #0009;transform:rotate(1deg)}.monitor-head{display:flex;justify-content:space-between;color:#a8c2d9;font-size:11px;letter-spacing:1px;padding:4px 5px 13px}.live{color:#48e4a0}.screen{height:285px;border-radius:15px;overflow:hidden;position:relative;background:linear-gradient(180deg,#183e5b,#0b2238 60%,#081728)}.screen:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,#8edbff12 50%,transparent 70%),repeating-linear-gradient(0deg,transparent 0 35px,#b3dfff0c 36px)}.scene-light{position:absolute;width:280px;height:160px;border-radius:50%;background:#0e8eea44;filter:blur(42px);left:22%;top:12%}.security-camera{position:absolute;width:245px;height:112px;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-10deg);filter:drop-shadow(0 25px 16px #0009)}.bodycam{position:absolute;left:15px;top:22px;width:165px;height:70px;border-radius:17px 28px 28px 17px;background:linear-gradient(150deg,#f1f7fc,#829db6 48%,#314b65);border:1px solid #d7eaff}.lens{position:absolute;right:-43px;top:8px;width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 42% 40%,#77cfff 0 8%,#153d61 12% 30%,#071321 55%,#66829b 59% 67%,#172c40 70%);border:7px solid #a9c3d8}.mount{position:absolute;left:60px;top:-4px;width:65px;height:24px;border-radius:8px 8px 2px 2px;background:linear-gradient(#e8f2fa,#718ca5)}.screen-label{position:absolute;bottom:13px;left:15px;color:#c5e7fb;font-size:10px;letter-spacing:2px}.screen-rec{position:absolute;right:14px;top:13px;color:#ff7373;font-size:10px}.monitor-foot{display:flex;justify-content:space-between;color:#9db5ca;font-size:10px;letter-spacing:1px;padding:13px 5px 3px}.float{position:absolute;right:-3px;bottom:12px;padding:13px 17px;background:#0b2945;border:1px solid #36c9ef88;border-radius:12px;box-shadow:0 12px 35px #0008;font-size:13px;font-weight:bold}.float b{color:#48e3a1}
-.trustbar{background:#091a2b;border-block:1px solid #1b344c}.trustgrid{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0;gap:15px}.trustitem{text-align:center;color:#d8e7f5;font-size:14px;font-weight:bold}.trustitem strong{color:#39d7f2;font-size:22px;margin-right:9px}
-section.content{padding:85px 0}.heading{text-align:center;max-width:700px;margin:0 auto 42px}.heading small{color:#3bd7f1;letter-spacing:3px;font-weight:bold}.heading h2{font-size:clamp(30px,4vw,43px);margin:12px 0}.heading p{color:var(--muted);line-height:1.7}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{background:linear-gradient(145deg,#0d2944,#09192a);border:1px solid #1c3b59;border-radius:17px;padding:25px 22px;transition:.2s}.card:hover{transform:translateY(-6px);border-color:#168cff}.icon{width:53px;height:53px;border-radius:15px;background:#168cff20;display:grid;place-items:center;font-size:26px;margin-bottom:17px}.card h3{margin:0 0 9px;font-size:18px}.card p{margin:0;color:#a8bdd1;font-size:14px;line-height:1.7}
-.promo{background:linear-gradient(110deg,#0b2138,#0d2c49);border-block:1px solid #1e3d59}.promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.promo-visual{height:330px;border-radius:23px;border:1px solid #269fe966;background:radial-gradient(circle at 50% 48%,#0c8ce966,transparent 48%),linear-gradient(140deg,#102f4d,#071525);display:grid;place-items:center;font-size:100px;position:relative}.promo-visual:after{content:"UZAKTAN İZLEME • 7/24 KONTROL";position:absolute;bottom:20px;color:#a9e9ff;font-size:11px;letter-spacing:2px}.promo-copy h2{font-size:clamp(30px,4vw,43px);line-height:1.1}.promo-copy p{color:#afc2d5;line-height:1.8}.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:24px 0;color:#d8e8f7;font-size:14px}.feature-list span:before{content:"✓";color:#4ce1a0;margin-right:9px;font-weight:bold}
-.contact{padding:70px 0}.contactbox{padding:38px;border-radius:22px;border:1px solid #229fe977;background:radial-gradient(ellipse at 85% 15%,#168cff44,transparent 45%),linear-gradient(120deg,#0d2b48,#08192b);display:flex;align-items:center;justify-content:space-between;gap:20px}.contactbox h2{font-size:32px;margin:0 0 8px}.contactbox p{color:#afc2d5;margin:0}.contact-actions{display:flex;gap:10px;flex-wrap:wrap}
-footer{border-top:1px solid #1b344c;padding:28px 0;color:#9fb2c6;font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.wa{position:fixed;right:19px;bottom:18px;background:#21c76b;color:#042414;padding:14px 19px;border-radius:40px;font-weight:900;box-shadow:0 10px 30px #0008;z-index:60}
-@media(max-width:850px){.brand-logo{width:250px}.navlinks{display:none}.hero-inner,.promo-grid{grid-template-columns:1fr}.hero{min-height:0}.hero-inner{padding:60px 0 45px}.hero-visual{height:370px}.cards{grid-template-columns:repeat(2,1fr)}.trustgrid{grid-template-columns:1fr}.contactbox{align-items:flex-start;flex-direction:column}}
-@media(max-width:520px){.nav{height:69px}.brand{font-size:13px}.brand-logo{width:205px;max-height:55px}.brand-mark{width:41px;height:41px}.call{padding:11px 13px;font-size:13px}.hero h1{font-size:43px}.hero p{font-size:15px}.hero-visual{height:320px}.screen{height:225px}.security-camera{transform:translate(-50%,-50%) scale(.8) rotate(-10deg)}.cards{grid-template-columns:1fr}.feature-list{grid-template-columns:1fr}.contactbox{padding:27px 22px}.contactbox h2{font-size:27px}.content{padding:62px 0}.promo-visual{height:260px}}
+:root{--bg:#07152b;--panel:#0d2140;--panel2:#10294c;--blue:#18a9ff;--cyan:#62d7ff;--white:#f5f9ff;--muted:#a9bad0;--line:rgba(140,190,235,.18);--gold:#e8bd65}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(5,17,35,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}.brand svg{width:52px;height:58px;filter:drop-shadow(0 0 12px #168bdb55)}
+.brand-name{line-height:1.02;font-size:19px}.brand-name span{display:block;color:var(--cyan);letter-spacing:2px;font-size:15px;margin-top:5px}.brand small{display:block;color:#b5c5d9;font-size:9px;letter-spacing:1px;margin-top:5px;font-weight:600}
+nav{display:flex;align-items:center;gap:25px;color:#d5e2f1;font-size:14px}nav a:hover{color:var(--cyan)}
+.cart-btn,.btn{border:0;border-radius:12px;padding:12px 17px;background:linear-gradient(110deg,#0879d5,#19b9f4);color:white;font-weight:800;cursor:pointer;box-shadow:0 8px 25px #078be333}
+.cart-btn span{background:#fff;color:#07558f;border-radius:20px;padding:2px 7px;margin-left:6px}
+.hero{position:relative;overflow:hidden;padding:76px 0 66px;background:radial-gradient(ellipse at 78% 42%,#0d5790 0,transparent 34%),linear-gradient(120deg,#07152b,#0a2242 65%,#07172f)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,21,43,.2),transparent),repeating-linear-gradient(120deg,transparent 0 70px,rgba(90,180,255,.035) 71px 72px);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:42px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.dot{width:8px;height:8px;background:#55d5ff;border-radius:50%;box-shadow:0 0 14px #55d5ff}
+h1{font-size:clamp(38px,5.2vw,64px);line-height:1.04;letter-spacing:-2px;margin:20px 0}
+h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 28px #16a9ff55}
+.hero p{color:#b8c9dc;line-height:1.8;max-width:540px;font-size:16px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn.secondary{background:transparent;border:1px solid #5ca9df66;box-shadow:none}
+.hero-art{min-height:340px;position:relative;display:grid;place-items:center}
+.glow{position:absolute;width:310px;height:310px;border-radius:50%;background:#0aaaff24;filter:blur(36px)}
+.camera{position:relative;width:min(100%,440px);height:275px;border:1px solid #77d5ff55;border-radius:25px;background:linear-gradient(145deg,#18395d,#08172d 65%);box-shadow:0 30px 80px #0008,inset 0 1px #ffffff24;transform:perspective(900px) rotateY(-9deg) rotateX(3deg)}
+.camera:before{content:"";position:absolute;left:12%;top:18%;width:76%;height:63%;border-radius:18px;background:linear-gradient(135deg,#274e73,#0a1d36);border:1px solid #8bdcff55;box-shadow:inset 0 0 45px #0009}
+.lens{position:absolute;z-index:1;left:50%;top:49%;transform:translate(-50%,-50%);width:126px;height:126px;border-radius:50%;border:9px solid #9ab4c9;background:radial-gradient(circle at 40% 35%,#8ce8ff 0 4%,#1a80bb 8%,#071b35 35%,#020813 68%);box-shadow:0 0 0 8px #1a3858,0 0 38px #19baff99}
+.lens:after{content:"";position:absolute;inset:24px;border-radius:50%;border:1px solid #8bdfff88}
+.cam-led{position:absolute;z-index:2;right:18%;top:28%;width:8px;height:8px;border-radius:50%;background:#53e3ff;box-shadow:0 0 14px #53e3ff}
+.camera-base{position:absolute;bottom:19px;left:36%;width:28%;height:22px;background:linear-gradient(#7896b0,#263f5d);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.float-tag{position:absolute;z-index:2;padding:12px 16px;background:#0a1d36dd;border:1px solid #58c9ff66;border-radius:13px;box-shadow:0 12px 30px #0005;font-size:12px;color:#dff7ff}
+.float-tag strong{display:block;color:#5bd4ff;font-size:17px}.tag1{top:20px;right:0}.tag2{bottom:15px;left:0}
+.trust{border-bottom:1px solid var(--line);background:#091a32}.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 0}.trust-item{display:flex;align-items:center;justify-content:center;gap:11px;color:#d3e3f5;font-size:13px}.trust-item b{color:var(--cyan);font-size:20px}
+section{padding:72px 0}.section-head{text-align:center;margin-bottom:34px}.section-head .eyebrow{justify-content:center}.section-head h2{font-size:clamp(28px,4vw,40px);margin:13px 0 10px}.section-head p{color:var(--muted);margin:0}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.service{background:linear-gradient(145deg,#102849,#0a1b34);border:1px solid var(--line);border-radius:17px;padding:23px;min-height:190px;transition:.2s}.service:hover{transform:translateY(-5px);border-color:#36baff88}.service .ico{font-size:28px}.service h3{margin:16px 0 8px;font-size:17px}.service p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.products-section{background:linear-gradient(180deg,#091a32,#07152b)}.product-tools{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.product-tools p{color:var(--muted);font-size:13px}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.empty-products{grid-column:1/-1;text-align:center;border:1px dashed #5da8d866;background:#0c2140;border-radius:18px;padding:42px 20px;color:var(--muted)}.empty-products .big{font-size:42px}.empty-products h3{color:white;margin:12px 0 8px}
+.product{background:#0e2341;border:1px solid var(--line);border-radius:17px;overflow:hidden}.product img{width:100%;height:190px;object-fit:cover;background:#142e4d}.product-info{padding:18px}.product-info h3{margin:0 0 7px}.product-info p{color:var(--muted);font-size:13px;min-height:38px}.price{font-size:20px;color:var(--cyan);font-weight:900}.add{width:100%;margin-top:14px;padding:11px;border:1px solid #36baff66;border-radius:10px;background:#0b5790;color:#fff;font-weight:800;cursor:pointer}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.about-panel{padding:30px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#102849,#0a1b34)}.about-panel h2{font-size:32px;margin:0 0 14px}.about-panel p{color:var(--muted);line-height:1.8}.feature-list{display:grid;gap:13px;margin-top:20px}.feature-list div{color:#dceafa}.feature-list span{color:var(--cyan);margin-right:9px}
+.contact{background:radial-gradient(ellipse at 50% 100%,#0b4774,#07152b 65%)}.contact-card{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:30px;border:1px solid #4cbcff55;border-radius:20px;background:#0b2140}.contact-card h2{margin:0 0 8px}.contact-card p{color:var(--muted);margin:0}
+footer{border-top:1px solid var(--line);padding:26px 0;color:#9db0c8;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot strong{color:#eaf5ff}
+.overlay{position:fixed;inset:0;background:#0009;z-index:30;display:none}.overlay.show{display:block}.drawer{position:fixed;z-index:31;right:0;top:0;height:100%;width:min(440px,100%);background:#091a32;border-left:1px solid var(--line);padding:24px;transform:translateX(105%);transition:.25s;overflow:auto}.drawer.show{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#183556;color:#fff;border-radius:9px;padding:8px 12px;cursor:pointer}.cart-lines{margin:22px 0;display:grid;gap:12px}.cart-line{display:grid;grid-template-columns:1fr auto;gap:8px;padding:13px;background:#102849;border-radius:12px}.cart-line small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:0;background:#174d79;color:white;border-radius:7px;width:27px;height:27px;cursor:pointer}.total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:16px 0;font-size:18px;font-weight:900}.checkout{display:grid;gap:10px}.checkout input,.checkout textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #345579;background:#07172e;color:white}.checkout textarea{min-height:75px;resize:vertical}.checkout button{padding:14px;border:0;border-radius:10px;background:#159b64;color:white;font-weight:900;cursor:pointer}.hint{font-size:11px;color:#91a8c2;line-height:1.5}
+@media(max-width:800px){nav{display:none}.hero-grid,.about-grid{grid-template-columns:1fr}.hero{padding:54px 0}.hero-art{min-height:270px}.camera{height:235px}.services{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr 1fr}.contact-card{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.brand-name{font-size:16px}.brand svg{width:44px}.nav{height:70px}.hero-grid{gap:10px}h1{letter-spacing:-1.4px}.hero-art{min-height:230px}.camera{height:195px}.lens{width:98px;height:98px}.float-tag{font-size:10px;padding:9px}.trust-row{grid-template-columns:1fr;gap:12px}.trust-item{justify-content:flex-start}.services,.products{grid-template-columns:1fr}.product-tools{align-items:flex-start;flex-direction:column}section{padding:55px 0}}
 </style>
 </head>
 <body>
-<header><div class="container nav">
-<a class="brand" href="#top" aria-label="Türk Elektronik Ana Sayfa"><img class="brand-logo" src="turk-elektronik-logo.png" alt="Türk Elektronik - Güvenlikte Doğru Adres"></a>
-<nav class="navlinks"><a href="#top">Ana Sayfa</a><a href="#hizmetler">Hizmetler</a><a href="#cozumler">Çözümler</a><a href="#iletisim">İletişim</a></nav>
-<a class="call" href="tel:+905325660641">Bizi Arayın ↗</a>
-</div></header>
-<main id="top">
-<div class="hero"><div class="container hero-inner">
-<div><div class="tag">AKILLI GÜVENLİK TEKNOLOJİLERİ</div><h1>Güvenliğiniz<br><em>bizim işimiz.</em></h1><p>Ev, iş yeri ve yaşam alanlarınız için yeni nesil güvenlik kamera sistemleri. Doğru teknoloji, profesyonel kurulum ve güvenilir destek.</p>
-<div class="actions"><a class="primary" href="#iletisim">Hemen Teklif Alın&nbsp; ↗</a><a class="secondary" href="#hizmetler">Hizmetlerimizi Keşfedin</a></div>
-<div class="checks"><span>Ücretsiz ön görüşme</span><span>İhtiyaca özel çözümler</span></div></div>
-<div class="hero-visual"><div class="halo"></div><div class="monitor"><div class="monitor-head"><span>TÜRK ELEKTRONİK / CANLI GÖRÜNTÜ</span><span class="live">● SİSTEM AKTİF</span></div><div class="screen"><div class="scene-light"></div><div class="security-camera"><div class="mount"></div><div class="bodycam"></div><div class="lens"></div></div><span class="screen-label">GÜVENLİK KAMERA SİSTEMİ</span><span class="screen-rec">● REC</span></div><div class="monitor-foot"><span>AKILLI İZLEME</span><span>YÜKSEK ÇÖZÜNÜRLÜK</span></div></div><div class="float">Güvenli alanlar <b>✓</b></div></div>
-</div></div>
-<div class="trustbar"><div class="container trustgrid"><div class="trustitem"><strong>01</strong> Kamera Sistemleri</div><div class="trustitem"><strong>02</strong> Alarm Çözümleri</div><div class="trustitem"><strong>03</strong> Görüntülü Diafon</div></div></div>
-<section class="content" id="hizmetler"><div class="container"><div class="heading"><small>HİZMETLERİMİZ</small><h2>Tek noktadan kapsamlı güvenlik</h2><p>İhtiyacınıza uygun sistemleri seçiyor, yaşam ve çalışma alanlarınız için doğru çözümü planlıyoruz.</p></div><div class="cards">
-<article class="card"><div class="icon">📹</div><h3>Güvenlik Kameraları</h3><p>İç ve dış mekân kamera, kayıt cihazı ve uzaktan izleme sistemleri.</p></article>
-<article class="card"><div class="icon">🚨</div><h3>Alarm Sistemleri</h3><p>Ev ve iş yerleri için güvenlik ve hırsız alarmı çözümleri.</p></article>
-<article class="card"><div class="icon">🏠</div><h3>Görüntülü Diafon</h3><p>Girişlerinizde görüntülü iletişim ve kontrollü erişim sistemleri.</p></article>
-<article class="card"><div class="icon">🧰</div><h3>Teknik Servis</h3><p>Mevcut sistemleriniz için bakım, arıza tespiti ve destek.</p></article>
-</div></div></section>
-<section class="promo" id="cozumler"><div class="container promo-grid"><div class="promo-visual">📡</div><div class="promo-copy"><div class="tag">KONTROL SİZDE</div><h2>Her an, her yerden takip edin.</h2><p>Uyumlu kamera sistemleriyle evinizi veya iş yerinizi cep telefonunuzdan, tabletinizden ya da bilgisayarınızdan izleyin. Size uygun kayıt ve görüntüleme çözümünü birlikte belirleyelim.</p><div class="feature-list"><span>Uzaktan izleme</span><span>Gece görüş seçenekleri</span><span>İç / dış mekân çözümleri</span><span>Kurulum desteği</span></div><a class="primary" href="https://wa.me/905325660641">WhatsApp'tan Bilgi Alın ↗</a></div></div></section>
-<section class="contact" id="iletisim"><div class="container"><div class="contactbox"><div><div class="tag">İLETİŞİME GEÇİN</div><h2>Güvenliğiniz için buradayız.</h2><p>Kocaeli / Başiskele ve çevresi için bilgi ve teklif alın.</p></div><div class="contact-actions"><a class="primary" href="tel:+905325660641">☎ 0532 566 06 41</a><a class="secondary" href="https://wa.me/905325660641">WhatsApp</a></div></div></div></section>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#anasayfa" aria-label="Türk Elektronik ana sayfa">
+   <svg viewBox="0 0 100 110" role="img" aria-label="Kalkan ve kamera lensi logosu">
+    <defs><linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8f6ff"/><stop offset=".45" stop-color="#329bd7"/><stop offset="1" stop-color="#123b68"/></linearGradient></defs>
+    <path d="M50 4 91 19v31c0 27-16 44-41 56C25 94 9 77 9 50V19Z" fill="#07172d" stroke="url(#shield)" stroke-width="5"/>
+    <path d="M50 13 82 25v25c0 21-12 35-32 45-20-10-32-24-32-45V25Z" fill="#0b2948" stroke="#6dcfff" stroke-width="1.5"/>
+    <circle cx="50" cy="51" r="23" fill="#9db7c9" stroke="#e8f7ff" stroke-width="3"/><circle cx="50" cy="51" r="17" fill="#07172d" stroke="#2db9ff" stroke-width="3"/><circle cx="50" cy="51" r="8" fill="#1689c9"/><circle cx="44" cy="44" r="4" fill="#c7f4ff"/>
+   </svg>
+   <div class="brand-name">TÜRK<span>ELEKTRONİK</span><small>GÜVENLİKTE DOĞRU ADRES</small></div>
+  </a>
+  <nav><a href="#anasayfa">Ana Sayfa</a><a href="#hizmetler">Hizmetler</a><a href="#urunler">Ürünler</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
+  <button class="cart-btn" onclick="openCart()">🛒 Sepetim <span id="cart-count">0</span></button>
+ </div>
+</header>
+<main>
+<section class="hero" id="anasayfa">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow"><i class="dot"></i> GÜVENLİK TEKNOLOJİLERİ</div>
+   <h1>Güvenliğiniz için<br><em>akıllı çözümler.</em></h1>
+   <p>Yaşam alanlarınız ve iş yerleriniz için güvenlik kamera sistemleri, alarm ve elektronik çözümler. İhtiyacınıza uygun teknolojiyi güvenle keşfedin.</p>
+   <div class="hero-actions"><a class="btn" href="#urunler">Ürünleri İncele</a><a class="btn secondary" href="https://wa.me/905325660641" target="_blank" rel="noopener">WhatsApp ile İletişim</a></div>
+  </div>
+  <div class="hero-art" aria-label="Güvenlik kamerası temsili görseli">
+   <div class="glow"></div><div class="camera"><div class="lens"></div><div class="cam-led"></div><div class="camera-base"></div></div>
+   <div class="float-tag tag1"><strong>7/24</strong>Güvenlik odağı</div><div class="float-tag tag2"><strong>HD / IP</strong>Kamera çözümleri</div>
+  </div>
+ </div>
+</section>
+<div class="trust"><div class="wrap trust-row"><div class="trust-item"><b>◈</b> İhtiyaca uygun sistemler</div><div class="trust-item"><b>⌁</b> Profesyonel yaklaşım</div><div class="trust-item"><b>✓</b> Satış öncesi iletişim desteği</div></div></div>
+<section id="hizmetler"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">NELER YAPIYORUZ?</div><h2>Güvenlik ve elektronik çözümler</h2><p>İhtiyacınız olan teknoloji, tek adreste.</p></div>
+ <div class="services">
+  <article class="service"><div class="ico">📹</div><h3>Güvenlik Kameraları</h3><p>İç ve dış mekânlar için kamera sistemleri ve kayıt çözümleri.</p></article>
+  <article class="service"><div class="ico">🚨</div><h3>Alarm Sistemleri</h3><p>İş yeri ve yaşam alanları için güvenlik alarm çözümleri.</p></article>
+  <article class="service"><div class="ico">🏠</div><h3>Görüntülü Diafon</h3><p>Kapı ve bina girişleri için görüntülü iletişim sistemleri.</p></article>
+  <article class="service"><div class="ico">🛠️</div><h3>Kurulum & Teknik Destek</h3><p>Ürün ve sistem ihtiyaçlarınız için destek ve yönlendirme.</p></article>
+ </div>
+</div></section>
+<section class="products-section" id="urunler"><div class="wrap">
+ <div class="section-head"><div class="eyebrow">ONLINE ÜRÜN KATALOĞU</div><h2>Kamera paketleri ve ürünler</h2><p>Beğendiğiniz ürünleri sepetinize ekleyip sipariş talebi oluşturabilirsiniz.</p></div>
+ <div class="product-tools"><p id="product-note">Ürünler yakında eklenecek. Katalog hazır; ürünleri daha sonra ekleyebilirsiniz.</p><button class="btn secondary" onclick="openCart()">🛒 Sepeti Görüntüle</button></div>
+ <div class="products" id="products"><div class="empty-products"><div class="big">📦</div><h3>Ürünler hazırlanıyor</h3><p>Kamera paketleri ve ürünler eklendiğinde burada görüntülenecek.</p></div></div>
+</div></section>
+<section id="hakkimizda"><div class="wrap about-grid">
+ <div><div class="eyebrow">TÜRK ELEKTRONİK</div><h2 style="font-size:38px;margin:15px 0">Güvenlikte doğru adres.</h2><p style="color:var(--muted);line-height:1.8">Türk Elektronik olarak güvenlik ve elektronik ihtiyaçlarınız için doğru ürünleri ve uygun çözümleri bulmanıza yardımcı oluyoruz. Ürün ve hizmetlerimiz hakkında bilgi almak için bizimle iletişime geçebilirsiniz.</p><div class="feature-list"><div><span>✓</span> Kamera ve güvenlik paketleri</div><div><span>✓</span> İhtiyaca göre ürün önerisi</div><div><span>✓</span> Kolay sipariş talebi</div></div></div>
+ <div class="about-panel"><div class="eyebrow">KURUCUMUZ</div><h2>Ömer Türk</h2><p>Türk Elektronik</p><p>Güvenlikte Doğru Adres</p></div>
+</div></section>
+<section class="contact" id="iletisim"><div class="wrap contact-card"><div><div class="eyebrow">BİZE ULAŞIN</div><h2>Size yardımcı olmaktan mutluluk duyarız.</h2><p>Ürünler, kamera paketleri ve teklif talepleri için iletişime geçin.</p></div><a class="btn" href="https://wa.me/905325660641" target="_blank" rel="noopener">WhatsApp: 0532 566 06 41</a></div></section>
 </main>
-<footer><div class="container foot"><span>© 2026 Türk Elektronik. Tüm hakları saklıdır.</span><span>Kurucu: <strong>Ömer Türk</strong> · Güvenlik ve kamera sistemleri · Kocaeli / Başiskele</span></div></footer>
-<a class="wa" href="https://wa.me/905325660641">WhatsApp ↗</a>
+<footer><div class="wrap foot"><div><strong>TÜRK ELEKTRONİK</strong> · Güvenlikte Doğru Adres</div><div>Kurucu: <strong>Ömer Türk</strong></div><div>© <span id="year"></span> Türk Elektronik</div></div></footer>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Alışveriş sepeti">
+ <div class="drawer-head"><h2>🛒 Sepetim</h2><button class="close" onclick="closeCart()">Kapat ✕</button></div>
+ <div id="cart-lines" class="cart-lines"></div>
+ <div class="total"><span>Toplam</span><span id="cart-total">₺0,00</span></div>
+ <form class="checkout" id="checkout-form">
+  <h3>Sipariş bilgileri</h3>
+  <input id="customer-name" placeholder="Adınız soyadınız" required>
+  <input id="customer-phone" type="tel" placeholder="Telefon numaranız" required>
+  <textarea id="customer-address" placeholder="Adresiniz / teslimat notu" required></textarea>
+  <button type="submit">WhatsApp ile Sipariş Gönder</button>
+  <div class="hint">Siparişiniz ödeme alınmış anlamına gelmez. Talebiniz WhatsApp üzerinden Türk Elektronik'e iletilir; fiyat ve teslimat bilgileri karşılıklı teyit edilir.</div>
+ </form>
+</aside>
+<script>
+// ÜRÜN EKLEME: Daha sonra aşağıdaki PRODUCTS dizisine ürün bilgilerini ekleyin.
+// Örnek: {id:1,name:"4 Kameralı Güvenlik Paketi",description:"4 kamera + kayıt cihazı",price:12500,image:"urun-foto.jpg"}
+const PRODUCTS = [];
+const WHATSAPP_NUMBER = "905325660641";
+let cart = JSON.parse(localStorage.getItem("te-cart") || "[]");
+const money = n => new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"}).format(n);
+function saveCart(){localStorage.setItem("te-cart",JSON.stringify(cart));renderCart()}
+function renderProducts(){
+ const box=document.getElementById("products");
+ if(!PRODUCTS.length){box.innerHTML='<div class="empty-products"><div class="big">📦</div><h3>Ürünler hazırlanıyor</h3><p>Kamera paketleri ve ürünler eklendiğinde burada görüntülenecek.</p></div>';return}
+ box.innerHTML=PRODUCTS.map(p=>`<article class="product"><img src="${p.image||'https://placehold.co/600x400/102849/62d7ff?text=Turk+Elektronik'}" alt=""><div class="product-info"><h3>${p.name}</h3><p>${p.description||""}</p><div class="price">${money(Number(p.price))}</div><button class="add" onclick="addToCart(${Number(p.id)})">Sepete Ekle</button></div></article>`).join("");
+}
+function addToCart(id){const p=PRODUCTS.find(x=>Number(x.id)===Number(id));if(!p)return;const item=cart.find(x=>Number(x.id)===Number(id));if(item)item.qty++;else cart.push({id:p.id,qty:1});saveCart();openCart()}
+function changeQty(id,delta){const item=cart.find(x=>Number(x.id)===Number(id));if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>Number(x.id)!==Number(id));saveCart()}
+function renderCart(){
+ const lines=document.getElementById("cart-lines");let total=0,count=0;
+ const valid=cart.map(i=>({...i,product:PRODUCTS.find(p=>Number(p.id)===Number(i.id))})).filter(i=>i.product);
+ cart=valid.map(i=>({id:i.id,qty:i.qty}));
+ if(!valid.length)lines.innerHTML='<div class="empty-products"><div class="big">🛒</div><h3>Sepetiniz boş</h3><p>Ürünler eklendiğinde buradan sipariş oluşturabilirsiniz.</p></div>';
+ else lines.innerHTML=valid.map(i=>{const sub=Number(i.product.price)*i.qty;total+=sub;count+=i.qty;return `<div class="cart-line"><div><strong>${i.product.name}</strong><small>${money(Number(i.product.price))} × ${i.qty} = ${money(sub)}</small></div><div class="qty"><button type="button" onclick="changeQty(${Number(i.id)},-1)">−</button><b>${i.qty}</b><button type="button" onclick="changeQty(${Number(i.id)},1)">+</button></div></div>`}).join("");
+ document.getElementById("cart-count").textContent=count;
+ document.getElementById("cart-total").textContent=money(total);
+}
+function openCart(){document.getElementById("overlay").classList.add("show");document.getElementById("drawer").classList.add("show");renderCart()}
+function closeCart(){document.getElementById("overlay").classList.remove("show");document.getElementById("drawer").classList.remove("show")}
+document.getElementById("checkout-form").addEventListener("submit",e=>{
+ e.preventDefault();renderCart();
+ if(!cart.length){alert("Sepetiniz boş.");return}
+ const name=document.getElementById("customer-name").value.trim(),phone=document.getElementById("customer-phone").value.trim(),address=document.getElementById("customer-address").value.trim();
+ const items=cart.map(i=>{const p=PRODUCTS.find(x=>Number(x.id)===Number(i.id));return `${p.name} x ${i.qty} — ${money(Number(p.price)*i.qty)}`});
+ const total=cart.reduce((s,i)=>s+Number(PRODUCTS.find(p=>Number(p.id)===Number(i.id)).price)*i.qty,0);
+ const msg=`Merhaba Türk Elektronik, sipariş talebim:%0A%0A${encodeURIComponent(items.join("\n"))}%0A%0AToplam: ${encodeURIComponent(money(total))}%0AAd Soyad: ${encodeURIComponent(name)}%0ATelefon: ${encodeURIComponent(phone)}%0AAdres/Not: ${encodeURIComponent(address)}`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`,"_blank");
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();renderCart();
+</script>
 </body></html>
