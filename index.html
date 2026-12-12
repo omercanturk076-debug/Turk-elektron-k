@@ -107,5 +107,222 @@
 <footer><div class="wrap foot"><span>© <span id="year"></span> Türk Elektronik. Tüm hakları saklıdır.</span><span>Güvenlik ve kamera sistemleri</span></div></footer>
 <a class="wa" href="https://wa.me/905325660641" target="_blank" rel="noopener">WhatsApp</a>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<style>
+
+#mini-oyun {
+
+  background: linear-gradient(135deg,#071525,#12375a);
+
+  color:white;
+
+  padding:25px;
+
+  margin:35px auto;
+
+  border-radius:20px;
+
+  text-align:center;
+
+  max-width:650px;
+
+  border:1px solid #168fff;
+
+}
+
+#mini-oyun h2 {color:#38c5ff}
+
+#oyun-alani {
+
+  height:220px;
+
+  background:#061326;
+
+  border-radius:15px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  margin:18px 0;
+
+}
+
+#balon {
+
+  position:absolute;
+
+  display:none;
+
+  border:0;
+
+  border-radius:50%;
+
+  width:55px;
+
+  height:55px;
+
+  font-size:27px;
+
+  background:#20bfff;
+
+  cursor:pointer;
+
+}
+
+#oyun-baslat {
+
+  background:#078cff;
+
+  color:white;
+
+  padding:13px 25px;
+
+  border:0;
+
+  border-radius:12px;
+
+  font-weight:bold;
+
+  font-size:16px;
+
+}
+
+#mini-oyun p {color:#c5d8eb}
+
+</style>
+
+<div id="mini-oyun">
+
+  <h2>🎮 Puan Topla!</h2>
+
+  <p>30 saniyede balonlara dokun, puanları topla!</p>
+
+  <h3>Puan: <span id="puan">0</span></h3>
+
+  <p>Kalan süre: <span id="sure">30</span> saniye</p>
+
+  <div id="oyun-alani">
+
+    <button id="balon">🔵</button>
+
+  </div>
+
+  <button id="oyun-baslat">Oyuna Başla</button>
+
+  <p id="oyun-mesaj">Hazır mısın? 😎</p>
+
+  <p>En yüksek puan: <span id="rekor">0</span></p>
+
+</div>
+
+<script>
+
+(function(){
+
+  const alan=document.getElementById('oyun-alani');
+
+  const balon=document.getElementById('balon');
+
+  const baslat=document.getElementById('oyun-baslat');
+
+  const puanYazi=document.getElementById('puan');
+
+  const sureYazi=document.getElementById('sure');
+
+  const mesaj=document.getElementById('oyun-mesaj');
+
+  const rekorYazi=document.getElementById('rekor');
+
+  let puan=0,sure=30,aktif=false,zamanlayici;
+
+  let rekor=Number(localStorage.getItem('turkElektronikRekor')||0);
+
+  rekorYazi.textContent=rekor;
+
+  function tasi(){
+
+    const maxX=alan.clientWidth-balon.offsetWidth;
+
+    const maxY=alan.clientHeight-balon.offsetHeight;
+
+    balon.style.left=Math.random()*maxX+'px';
+
+    balon.style.top=Math.random()*maxY+'px';
+
+  }
+
+  function bitir(){
+
+    aktif=false;
+
+    clearInterval(zamanlayici);
+
+    balon.style.display='none';
+
+    baslat.disabled=false;
+
+    mesaj.textContent='Oyun bitti! '+puan+' puan topladın. 👏';
+
+    if(puan>rekor){
+
+      rekor=puan;
+
+      localStorage.setItem('turkElektronikRekor',rekor);
+
+      rekorYazi.textContent=rekor;
+
+      mesaj.textContent+=' Yeni rekor! 🏆';
+
+    }
+
+    baslat.textContent='Tekrar Oyna';
+
+  }
+
+  baslat.addEventListener('click',function(){
+
+    if(aktif)return;
+
+    puan=0;sure=30;aktif=true;
+
+    puanYazi.textContent=puan;
+
+    sureYazi.textContent=sure;
+
+    mesaj.textContent='Balonları yakala!';
+
+    baslat.disabled=true;
+
+    balon.style.display='block';
+
+    tasi();
+
+    zamanlayici=setInterval(function(){
+
+      sure--;
+
+      sureYazi.textContent=sure;
+
+      if(sure<=0)bitir();
+
+    },1000);
+
+  });
+
+  balon.addEventListener('click',function(){
+
+    if(!aktif)return;
+
+    puan++;
+
+    puanYazi.textContent=puan;
+
+    tasi();
+
+  });
+
+})();
+
+</script>
 </body>
 </html>
