@@ -126,6 +126,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#9db0c8;font-size:1
 .product-intro p{color:var(--muted);line-height:1.7;margin:0 0 18px}
 .product-view-btn{border:0;cursor:pointer;padding:14px 28px;font-weight:900}
 
+
+/* Başa dön butonu */
+.back-to-top{position:fixed;left:16px;bottom:18px;z-index:9999;min-height:48px;padding:0 16px;border:1px solid #8be2ff;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#0879d5,#19b9f4);color:#fff;box-shadow:0 8px 24px #0007;cursor:pointer;opacity:1;visibility:visible;transform:none;transition:filter .2s}
+.back-to-top:hover{filter:brightness(1.12)}
+.back-to-top svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.back-to-top:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:600px){.back-to-top{left:12px;bottom:14px;min-height:46px;padding:0 14px}}
 </style>
 <style>html{overflow-anchor:none;scroll-behavior:auto}body{overflow-anchor:none}</style>
 <style>
@@ -482,4 +489,8 @@ function showProductCatalog(){
 }
 </script>
 
+
+<a class="back-to-top" href="#anasayfa" aria-label="Sayfanın başına dön" title="Başa dön">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Başa dön</span>
+</a>
 </body></html>
