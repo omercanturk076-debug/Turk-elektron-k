@@ -59,6 +59,20 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#9db0c8;font-size:1
 .fx-dot{width:7px;height:7px;border-radius:50%;background:#50d890;box-shadow:0 0 10px #50d890}
 @media(max-width:520px){.fx-inner{padding:9px 0;gap:6px}.fx-meta{width:100%}}
 
+/* Otomatik şehir hava durumu */
+.weather-strip{padding:18px 0;background:linear-gradient(110deg,#eaf5fc,#dcecf8);color:#17395f;border-bottom:1px solid #c4dced}
+.weather-card{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.weather-place{display:flex;align-items:center;gap:12px}
+.weather-symbol{font-size:38px;line-height:1}
+.weather-city{font-weight:900;font-size:15px}
+.weather-desc{font-size:12px;color:#52708c;margin-top:3px}
+.weather-temp{font-size:30px;font-weight:900;letter-spacing:-1px}
+.weather-details{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#365b7a}
+.weather-details b{display:block;font-size:14px;color:#17395f;margin-top:3px}
+.weather-updated{font-size:10px;color:#68839b}
+@media(max-width:520px){.weather-card{gap:12px}.weather-place{flex:1;min-width:150px}.weather-temp{font-size:27px}.weather-details{width:100%;justify-content:space-between;gap:8px}.weather-updated{width:100%}}
+
+
 @media(max-width:800px){nav{display:none}.hero-grid,.about-grid{grid-template-columns:1fr}.hero{padding:54px 0}.hero-art{min-height:270px}.camera{height:235px}.services{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr 1fr}.contact-card{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.brand-name{font-size:16px}.brand svg{width:44px}.nav{height:70px}.hero-grid{gap:10px}h1{letter-spacing:-1.4px}.hero-art{min-height:230px}.camera{height:195px}.lens{width:98px;height:98px}.float-tag{font-size:10px;padding:9px}.trust-row{grid-template-columns:1fr;gap:12px}.trust-item{justify-content:flex-start}.services,.products{grid-template-columns:1fr}.product-tools{align-items:flex-start;flex-direction:column}section{padding:55px 0}.product-search{width:100%;max-width:none}.product-tools{width:100%}}
 
@@ -74,6 +88,33 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#9db0c8;font-size:1
 @media(max-width:600px){.review-grid{grid-template-columns:1fr}.whatsapp-float{right:15px;bottom:15px;width:56px;height:56px}.call-float{right:15px;bottom:81px;width:56px;height:56px}}
 </style>
 <style>html{overflow-anchor:none;scroll-behavior:auto}body{overflow-anchor:none}</style>
+<style>
+
+/* Mobil başlık: sepet ve üye girişi ekrana sığsın */
+@media(max-width:600px){
+  header .nav{width:96%;height:66px;gap:7px;justify-content:space-between}
+  header .brand{gap:6px;flex:1 1 auto;min-width:0}
+  header .brand svg{width:35px;height:42px;flex:0 0 35px}
+  header .brand-name{font-size:13px;letter-spacing:0}
+  header .brand-name span{font-size:11px;letter-spacing:1px;margin-top:3px}
+  header .brand small{font-size:7px;letter-spacing:.5px;margin-top:3px}
+  header .nav>div{gap:5px!important;flex:0 0 auto}
+  header .nav>div>a[href*="instagram"]{font-size:0!important;gap:0!important}
+  header .nav>div>a[href*="instagram"] svg{width:19px;height:19px}
+  header #account-btn{font-size:10px;padding:7px 8px!important;border-radius:8px;white-space:nowrap}
+  header .cart-btn{font-size:10px;padding:7px 8px;border-radius:8px;white-space:nowrap;box-shadow:none}
+  header .cart-btn span{font-size:9px;padding:1px 5px;margin-left:2px}
+}
+@media(max-width:370px){
+  header .brand svg{width:31px;height:38px;flex-basis:31px}
+  header .brand-name{font-size:11px}
+  header .brand-name span{font-size:10px}
+  header .brand small{font-size:6px}
+  header #account-btn{padding:6px 6px!important;font-size:9px}
+  header .cart-btn{padding:6px 6px;font-size:9px}
+}
+
+</style>
 </head>
 
  <body>
@@ -102,6 +143,22 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#9db0c8;font-size:1
   <span class="fx-meta" id="usd-try-date">Günlük referans kur</span>
  </div>
 </div>
+
+<section class="weather-strip" aria-label="Bulunduğunuz şehrin hava durumu">
+ <div class="wrap weather-card">
+  <div class="weather-place">
+   <span class="weather-symbol" id="weather-icon" aria-hidden="true">🌤️</span>
+   <div><div class="weather-city" id="weather-city">Şehrinizin hava durumu yükleniyor...</div><div class="weather-desc" id="weather-description">Konum otomatik belirleniyor</div></div>
+  </div>
+  <div class="weather-temp" id="weather-temperature">--°C</div>
+  <div class="weather-details">
+   <div>Hissedilen<b id="weather-feels">--°C</b></div>
+   <div>Nem<b id="weather-humidity">--%</b></div>
+   <div>Rüzgâr<b id="weather-wind">-- km/sa</b></div>
+  </div>
+  <div class="weather-updated" id="weather-updated">IP konumuna göre yaklaşık şehir bilgisi</div>
+ </div>
+</section>
 <main>
 <section class="hero" id="anasayfa">
  <div class="wrap hero-grid">
@@ -268,9 +325,61 @@ async function updateUsdTryRate(){
  }
 }
 
+
+// Ziyaretçinin IP adresinden yaklaşık şehri bulur; hava durumunu Open-Meteo'dan alır.
+const weatherText = {
+  0:["Açık","☀️"],1:["Çoğunlukla açık","🌤️"],2:["Parçalı bulutlu","⛅"],3:["Kapalı","☁️"],
+  45:["Sisli","🌫️"],48:["Donan sis","🌫️"],51:["Hafif çisenti","🌦️"],53:["Çisenti","🌦️"],55:["Kuvvetli çisenti","🌧️"],
+  56:["Donan çisenti","🌧️"],57:["Kuvvetli donan çisenti","🌧️"],61:["Hafif yağmur","🌦️"],63:["Yağmur","🌧️"],65:["Kuvvetli yağmur","🌧️"],
+  66:["Donan yağmur","🌧️"],67:["Kuvvetli donan yağmur","🌧️"],71:["Hafif kar","🌨️"],73:["Kar yağışı","🌨️"],75:["Kuvvetli kar","❄️"],
+  77:["Kar taneleri","🌨️"],80:["Hafif sağanak","🌦️"],81:["Sağanak","🌧️"],82:["Kuvvetli sağanak","⛈️"],
+  85:["Kar sağanağı","🌨️"],86:["Kuvvetli kar sağanağı","❄️"],95:["Gök gürültülü fırtına","⛈️"],96:["Dolu ihtimalli fırtına","⛈️"],99:["Kuvvetli dolulu fırtına","⛈️"]
+};
+async function updateLocalWeather(){
+ const cityEl=document.getElementById("weather-city");
+ const descEl=document.getElementById("weather-description");
+ const iconEl=document.getElementById("weather-icon");
+ const tempEl=document.getElementById("weather-temperature");
+ const feelsEl=document.getElementById("weather-feels");
+ const humidityEl=document.getElementById("weather-humidity");
+ const windEl=document.getElementById("weather-wind");
+ const updatedEl=document.getElementById("weather-updated");
+ try{
+  const geoResponse=await fetch("https://ipwho.is/?fields=success,city,region,country,latitude,longitude",{cache:"no-store"});
+  if(!geoResponse.ok) throw new Error("Şehir bilgisi alınamadı");
+  const geo=await geoResponse.json();
+  if(!geo.success || !Number.isFinite(Number(geo.latitude)) || !Number.isFinite(Number(geo.longitude))) throw new Error("Konum belirlenemedi");
+  const params=new URLSearchParams({
+   latitude:geo.latitude,longitude:geo.longitude,
+   current:"temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
+   timezone:"auto"
+  });
+  const weatherResponse=await fetch("https://api.open-meteo.com/v1/forecast?"+params.toString(),{cache:"no-store"});
+  if(!weatherResponse.ok) throw new Error("Hava durumu alınamadı");
+  const data=await weatherResponse.json();
+  const current=data.current;
+  if(!current) throw new Error("Hava durumu verisi bulunamadı");
+  const condition=weatherText[current.weather_code]||["Hava durumu","🌤️"];
+  cityEl.textContent=[geo.city,geo.region].filter((v,i,a)=>v && a.indexOf(v)===i).join(", ")||geo.country||"Bulunduğunuz şehir";
+  descEl.textContent=condition[0];
+  iconEl.textContent=condition[1];
+  tempEl.textContent=Math.round(current.temperature_2m)+"°C";
+  feelsEl.textContent=Math.round(current.apparent_temperature)+"°C";
+  humidityEl.textContent=Math.round(current.relative_humidity_2m)+"%";
+  windEl.textContent=Math.round(current.wind_speed_10m)+" km/sa";
+  updatedEl.textContent="Otomatik şehir algılama · IP konumu yaklaşık sonuç verebilir";
+ }catch(error){
+  cityEl.textContent="Hava durumu şu anda alınamıyor";
+  descEl.textContent="Bağlantınızı kontrol edip tekrar deneyin.";
+  updatedEl.textContent="Şehir bilgisi belirlenemedi";
+ }
+}
+
 document.getElementById("year").textContent=new Date().getFullYear();
 updateUsdTryRate();
 setInterval(updateUsdTryRate,30*60*1000);
+updateLocalWeather();
+setInterval(updateLocalWeather,20*60*1000);
 renderProducts();renderCart();updateAuthUI();
 </script>
 </body></html>
