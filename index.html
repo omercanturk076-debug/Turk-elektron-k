@@ -106,6 +106,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#9db0c8;font-size:1
 .call-float{position:fixed;right:22px;bottom:92px;z-index:25;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#168bdb;color:#fff;box-shadow:0 8px 24px #0005;transition:transform .2s}.call-float svg{width:29px;height:29px;fill:currentColor}
 @media(max-width:600px){.review-grid{grid-template-columns:1fr}.whatsapp-float{right:15px;bottom:15px;width:56px;height:56px}.call-float{right:15px;bottom:81px;width:56px;height:56px}}
 
+
+/* Yorum sistemi */
+.review-form{margin-top:24px}
+.review-form select{width:100%;box-sizing:border-box;border:1px solid #cbd9e7;border-radius:12px;padding:14px 15px;font:inherit;color:#17324f;background:#fbfdff}
+.review-list-card{padding:22px;border-radius:18px;border:1px solid rgba(190,220,248,.32);background:linear-gradient(145deg,#37688f,#2b557d);box-shadow:0 14px 35px #07152b22}
+.review-list-card h3{margin:8px 0;color:#fff}.review-list-card p{color:#d8e8f7;line-height:1.7;white-space:pre-wrap}.review-list-card small{color:#aeeaff}
+
 /* Teklif formu */
 .quote-section{padding:76px 0;background:#edf5fc;color:#17324f}
 .quote-section .section-head p{color:#58718b}
@@ -232,11 +239,22 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#9db0c8;font-size:1
  </div>
 </div></section>
 <section id="yorumlar" class="reviews-section"><div class="wrap">
- <div class="section-head"><div class="eyebrow">BİZİ TERCİH EDENLER</div><h2>Müşteri yorumları</h2><p>Hizmetimizden memnun kaldıysanız deneyiminizi bizimle paylaşın.</p></div>
- <div class="review-grid">
-  <article class="review-card"><div class="review-stars" aria-label="5 yıldız">★★★★★</div><h3>Yorumunuz burada yer alabilir</h3><p>Gerçek müşteri deneyimlerini paylaştıkça bu alana ekleyeceğiz.</p><span>Türk Elektronik</span></article>
-  <article class="review-card review-invite"><div class="review-icon">💬</div><h3>Siz de yorum bırakın</h3><p>Görüşünüz bizim için değerli. WhatsApp üzerinden yorumunuzu gönderebilirsiniz.</p><a class="btn" href="https://wa.me/905325660641?text=Merhaba%20T%C3%BCrk%20Elektronik%2C%20m%C3%BC%C5%9Fteri%20yorumumu%20payla%C5%9Fmak%20istiyorum." target="_blank" rel="noopener">Yorum Gönder</a></article>
- </div>
+ <div class="section-head"><div class="eyebrow">BİZİ TERCİH EDENLER</div><h2>Müşteri yorumları</h2><p>Yorumları okuyun, siz de deneyiminizi paylaşın.</p></div>
+ <div id="review-list" class="review-grid" aria-live="polite"><article class="review-card"><p>Yorumlar yükleniyor...</p></article></div>
+ <form id="review-form" class="quote-form review-form">
+  <h3 style="margin:0;color:#183957">Siz de yorum bırakın</h3>
+  <label>Adınız
+   <input id="review-name" type="text" maxlength="60" placeholder="Adınız" required>
+  </label>
+  <label>Puanınız
+   <select id="review-rating" required><option value="5">★★★★★ - 5 yıldız</option><option value="4">★★★★☆ - 4 yıldız</option><option value="3">★★★☆☆ - 3 yıldız</option><option value="2">★★☆☆☆ - 2 yıldız</option><option value="1">★☆☆☆☆ - 1 yıldız</option></select>
+  </label>
+  <label>Yorumunuz
+   <textarea id="review-comment" rows="4" maxlength="1000" placeholder="Deneyiminizi yazın..." required></textarea>
+  </label>
+  <button class="btn quote-submit" id="review-submit" type="submit">Yorum Gönder</button>
+  <p id="review-status" class="quote-note" aria-live="polite">Yorumunuz gönderildiğinde herkes tarafından görüntülenebilir.</p>
+ </form>
 </div></section>
 <section class="products-section" id="urunler"><div class="wrap">
  <div class="section-head"><div class="eyebrow">ONLINE ÜRÜN KATALOĞU</div><h2>Kamera paketleri ve ürünler</h2><p>Beğendiğiniz ürünleri sepetinize ekleyip sipariş talebi oluşturabilirsiniz.</p></div>
@@ -532,4 +550,40 @@ function showProductCatalog(){
 <a class="back-to-top" href="#anasayfa" aria-label="Sayfanın başına dön" title="Başa dön">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Başa dön</span>
 </a>
+
+<script>
+// Herkese açık müşteri yorumları (Supabase)
+(function(){
+ const form=document.getElementById('review-form');
+ if(!form) return;
+ const list=document.getElementById('review-list');
+ const status=document.getElementById('review-status');
+ const submit=document.getElementById('review-submit');
+ const headers={'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'};
+ async function loadReviews(){
+  try{
+   const res=await fetch(SUPABASE_URL+'/rest/v1/customer_reviews?select=id,name,rating,comment,created_at&order=created_at.desc&limit=50',{headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY}});
+   if(!res.ok) throw new Error('Yorumlar alınamadı.');
+   const rows=await res.json(); list.replaceChildren();
+   if(!rows.length){const empty=document.createElement('article');empty.className='review-list-card';const p=document.createElement('p');p.textContent='Henüz yorum yok. İlk yorumu siz yazın!';empty.appendChild(p);list.appendChild(empty);return;}
+   rows.forEach(row=>{const card=document.createElement('article');card.className='review-list-card';const stars=document.createElement('div');stars.className='review-stars';stars.textContent='★'.repeat(Number(row.rating)||0)+'☆'.repeat(5-(Number(row.rating)||0));const h=document.createElement('h3');h.textContent=row.name||'Müşteri';const p=document.createElement('p');p.textContent=row.comment||'';const small=document.createElement('small');small.textContent=row.created_at?new Date(row.created_at).toLocaleDateString('tr-TR'):'Müşteri yorumu';card.append(stars,h,p,small);list.appendChild(card);});
+  }catch(e){list.replaceChildren();const card=document.createElement('article');card.className='review-list-card';const p=document.createElement('p');p.textContent='Yorumlar şu anda yüklenemiyor. Veritabanı kurulumu kontrol edilmeli.';card.appendChild(p);list.appendChild(card);}
+ }
+ form.addEventListener('submit',async function(e){
+  e.preventDefault();
+  const name=document.getElementById('review-name').value.trim();
+  const rating=Number(document.getElementById('review-rating').value);
+  const comment=document.getElementById('review-comment').value.trim();
+  if(!name||!comment){status.textContent='Lütfen adınızı ve yorumunuzu yazın.';return;}
+  submit.disabled=true;submit.textContent='Gönderiliyor...';status.textContent='Yorumunuz yayınlanıyor...';
+  try{
+   const res=await fetch(SUPABASE_URL+'/rest/v1/customer_reviews',{method:'POST',headers:{...headers,'Prefer':'return=representation'},body:JSON.stringify({name,rating,comment})});
+   if(!res.ok){let detail='Yorum gönderilemedi.';try{const d=await res.json();detail=d.message||d.details||detail;}catch{}throw new Error(detail);}
+   form.reset();status.textContent='Yorumunuz yayınlandı. Teşekkür ederiz!';await loadReviews();
+  }catch(err){status.textContent='Yorum gönderilemedi. Veritabanı ayarlarını kontrol edin. '+(err.message||'');}
+  finally{submit.disabled=false;submit.textContent='Yorum Gönder';}
+ });
+ loadReviews();
+})();
+</script>
 </body></html>
