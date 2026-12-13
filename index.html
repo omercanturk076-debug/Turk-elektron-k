@@ -100,6 +100,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#9db0c8;font-size:1
 .quote-note{font-size:13px;color:#647b91;margin:0}
 @media(max-width:600px){.quote-section{padding:52px 0}.quote-form{padding:19px;border-radius:17px}.quote-fields{grid-template-columns:1fr}.quote-submit{width:100%;justify-content:center}}
 
+
+/* Ürün kataloğu ilk açılışta kapalı */
+#product-catalog[hidden]{display:none!important}
+.product-intro{text-align:center;max-width:650px;margin:28px auto 0;padding:30px 20px;border:1px solid var(--line);border-radius:18px;background:rgba(42,82,120,.55)}
+.product-intro p{color:var(--muted);line-height:1.7;margin:0 0 18px}
+.product-view-btn{border:0;cursor:pointer;padding:14px 28px;font-weight:900}
+
 </style>
 <style>html{overflow-anchor:none;scroll-behavior:auto}body{overflow-anchor:none}</style>
 <style>
@@ -207,8 +214,11 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#9db0c8;font-size:1
 </div></section>
 <section class="products-section" id="urunler"><div class="wrap">
  <div class="section-head"><div class="eyebrow">ONLINE ÜRÜN KATALOĞU</div><h2>Kamera paketleri ve ürünler</h2><p>Beğendiğiniz ürünleri sepetinize ekleyip sipariş talebi oluşturabilirsiniz.</p></div>
- <div class="product-tools"><div class="product-search"><input id="product-search" type="search" placeholder="Ürün ara..." aria-label="Ürün ara" oninput="renderProducts()"><button type="button" onclick="renderProducts()">Ara</button></div><p id="product-note">Ürünler yakında eklenecek. Katalog hazır; ürünleri daha sonra ekleyebilirsiniz.</p><button class="btn secondary" onclick="openCart()">🛒 Sepeti Görüntüle</button></div>
- <div class="products" id="products"><div class="empty-products"><div class="big">📦</div><h3>Ürünler hazırlanıyor</h3><p>Kamera paketleri ve ürünler eklendiğinde burada görüntülenecek.</p></div></div>
+ <div class="product-intro" id="product-intro"><p>Güvenlik kamera paketlerimizi ve diğer ürünlerimizi görmek için aşağıya dokunun.</p><button class="btn product-view-btn" type="button" id="product-view-btn" onclick="showProductCatalog()">Ürünleri İncele</button></div>
+ <div id="product-catalog" hidden>
+  <div class="product-tools"><div class="product-search"><input id="product-search" type="search" placeholder="Ürün ara..." aria-label="Ürün ara" oninput="renderProducts()"><button type="button" onclick="renderProducts()">Ara</button></div><p id="product-note">Ürünler yakında eklenecek. Katalog hazır; ürünleri daha sonra ekleyebilirsiniz.</p><button class="btn secondary" onclick="openCart()">🛒 Sepeti Görüntüle</button></div>
+  <div class="products" id="products"><div class="empty-products"><div class="big">📦</div><h3>Ürünler hazırlanıyor</h3><p>Kamera paketleri ve ürünler eklendiğinde burada görüntülenecek.</p></div></div>
+ </div>
 </div></section>
 <section id="hakkimizda"><div class="wrap about-grid">
  <div><div class="eyebrow">TÜRK ELEKTRONİK</div><h2 style="font-size:38px;margin:15px 0">Güvenlikte doğru adres.</h2><p style="color:var(--muted);line-height:1.8">Türk Elektronik olarak güvenlik ve elektronik ihtiyaçlarınız için doğru ürünleri ve uygun çözümleri bulmanıza yardımcı oluyoruz. Ürün ve hizmetlerimiz hakkında bilgi almak için bizimle iletişime geçebilirsiniz.</p><div class="feature-list"><div><span>✓</span> Kamera ve güvenlik paketleri</div><div><span>✓</span> İhtiyaca göre ürün önerisi</div><div><span>✓</span> Kolay sipariş talebi</div></div></div>
@@ -438,6 +448,19 @@ renderProducts();renderCart();updateAuthUI();
   window.open(url,'_blank','noopener,noreferrer');
  });
 })();
+</script>
+
+
+<script>
+function showProductCatalog(){
+ const catalog=document.getElementById('product-catalog');
+ const intro=document.getElementById('product-intro');
+ if(!catalog) return;
+ catalog.hidden=false;
+ if(intro) intro.style.display='none';
+ if(typeof renderProducts==='function') renderProducts();
+ setTimeout(function(){catalog.scrollIntoView({behavior:'smooth',block:'start'});},50);
+}
 </script>
 
 </body></html>
