@@ -169,6 +169,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:#9db0c8;font-size:1
 }
 
 </style>
+
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#16365a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Türk Elektronik">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
 </head>
 
  <body>
@@ -585,5 +592,11 @@ function showProductCatalog(){
  });
  loadReviews();
 })();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('/service-worker.js').catch(err => console.warn('Uygulama çevrimdışı desteği kaydedilemedi:', err)); });
+}
 </script>
 </body></html>
