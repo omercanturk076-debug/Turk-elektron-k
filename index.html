@@ -688,4 +688,69 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('/service-worker.js').catch(err => console.warn('Uygulama çevrimdışı desteği kaydedilemedi:', err)); });
 }
 </script>
+
+<style>
+/* Ücretsiz otomatik canlı destek */
+#te-chat-launch{position:fixed;right:22px;bottom:164px;z-index:10001;border:0;border-radius:999px;padding:13px 17px;background:linear-gradient(135deg,#087eae,#05b6d5);color:#fff;font-weight:800;box-shadow:0 8px 28px #001a3380;cursor:pointer;display:flex;align-items:center;gap:9px;font:700 14px system-ui}
+#te-chat-panel{position:fixed;right:22px;bottom:225px;width:min(360px,calc(100vw - 28px));height:min(500px,calc(100dvh - 255px));min-height:350px;z-index:10002;background:#f5f8fc;border:1px solid #c8d9e8;border-radius:20px;box-shadow:0 18px 55px #001a3350;display:none;overflow:hidden;font-family:system-ui,-apple-system,sans-serif;color:#17324f}
+#te-chat-panel.te-open{display:flex;flex-direction:column}
+.te-chat-head{background:linear-gradient(135deg,#071b32,#075b85);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.te-chat-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#08a9cb;font-size:21px}
+.te-chat-head strong{display:block;font-size:14px}.te-chat-head small{color:#a9e8f5;font-size:11px}
+#te-chat-close{margin-left:auto;border:0;background:#ffffff20;color:#fff;border-radius:9px;padding:7px 10px;font-size:18px;cursor:pointer}
+#te-chat-messages{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}
+.te-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.te-msg.bot{align-self:flex-start;background:#fff;border:1px solid #e0e9f1;border-bottom-left-radius:4px}
+.te-msg.user{align-self:flex-end;background:#d8f2fa;border:1px solid #b6e5f0;border-bottom-right-radius:4px}
+.te-chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.te-chat-quick button{border:1px solid #0a8bb5;background:#fff;color:#075b85;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.te-chat-compose{display:flex;gap:7px;padding:10px;border-top:1px solid #dce6ef;background:#fff}
+#te-chat-input{min-width:0;flex:1;border:1px solid #ccd9e5;border-radius:12px;padding:11px;font:13px system-ui;outline-color:#078bb8}
+#te-chat-send{border:0;border-radius:12px;background:#087eae;color:#fff;padding:0 14px;font-weight:800;cursor:pointer}
+@media(max-width:600px){#te-chat-launch{right:14px;bottom:150px;padding:12px 14px}#te-chat-panel{right:10px;bottom:210px;width:calc(100vw - 20px);height:min(470px,calc(100dvh - 230px))}}
+</style>
+
+<!-- Türk Elektronik ücretsiz otomatik destek -->
+<button id="te-chat-launch" type="button" aria-label="Canlı destek sohbetini aç"><span style="font-size:19px">🤖</span> Canlı Destek</button>
+<section id="te-chat-panel" aria-label="Türk Elektronik canlı destek" aria-hidden="true">
+ <header class="te-chat-head"><div class="te-chat-avatar">🤖</div><div><strong>Türk Elektronik Asistan</strong><small>Otomatik destek · 7/24</small></div><button id="te-chat-close" type="button" aria-label="Sohbeti kapat">×</button></header>
+ <div id="te-chat-messages" aria-live="polite"></div>
+ <div class="te-chat-quick" id="te-chat-quick">
+  <button type="button" data-msg="Kamera sistemleri hakkında bilgi istiyorum">Kamera sistemleri</button>
+  <button type="button" data-msg="Montaj ve kurulum hakkında bilgi istiyorum">Montaj / kurulum</button>
+  <button type="button" data-msg="Teknik destek almak istiyorum">Teknik destek</button>
+  <button type="button" data-msg="Teklif almak istiyorum">Teklif al</button>
+ </div>
+ <form class="te-chat-compose" id="te-chat-form"><input id="te-chat-input" type="text" placeholder="Mesajınızı yazın..." autocomplete="off" aria-label="Mesajınız"><button id="te-chat-send" type="submit">Gönder</button></form>
+</section>
+<script>
+(function(){
+ const launch=document.getElementById('te-chat-launch'),panel=document.getElementById('te-chat-panel'),close=document.getElementById('te-chat-close'),messages=document.getElementById('te-chat-messages'),form=document.getElementById('te-chat-form'),input=document.getElementById('te-chat-input'),quick=document.getElementById('te-chat-quick');
+ if(!launch||!panel||!messages||!form)return;
+ let quoteMode=false,quoteStep=0,quote={name:'',phone:'',need:'',place:''};
+ function say(text,who='bot'){const d=document.createElement('div');d.className='te-msg '+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight;}
+ function open(){panel.classList.add('te-open');panel.setAttribute('aria-hidden','false');launch.style.display='none';if(!messages.dataset.started){say('Merhaba! Türk Elektronik’e hoş geldiniz. Kamera sistemleri, kayıt cihazları, montaj ve teknik destek konularında yardımcı olabilirim. Size nasıl yardımcı olayım?');messages.dataset.started='1';}input.focus();}
+ function shut(){panel.classList.remove('te-open');panel.setAttribute('aria-hidden','true');launch.style.display='flex';}
+ launch.addEventListener('click',open);close.addEventListener('click',shut);
+ function startQuote(){quoteMode=true;quoteStep=0;quote={name:'',phone:'',need:'',place:''};say('Memnuniyetle. Size fiyat vermeden teklif talebinizi Ömer Bey’e iletebilmem için birkaç bilgi alacağım. Adınız ve soyadınız nedir?');}
+ function answer(raw){const t=raw.toLocaleLowerCase('tr-TR');
+  if(quoteMode){if(quoteStep===0){quote.name=raw;quoteStep++;say('Teşekkürler '+raw+'. Size ulaşabileceğimiz telefon numaranızı yazar mısınız?');return;}
+   if(quoteStep===1){quote.phone=raw;quoteStep++;say('Hangi hizmet veya ürünle ilgileniyorsunuz? Örneğin kaç kamera istediğinizi yazabilirsiniz.');return;}
+   if(quoteStep===2){quote.need=raw;quoteStep++;say('Kurulum nerede yapılacak? Ev, iş yeri, fabrika veya başka bir yer mi?');return;}
+   quote.place=raw;quoteMode=false;const summary='Merhaba, web sitesinden yeni teklif talebi geldi.%0AAd Soyad: '+encodeURIComponent(quote.name)+'%0ATelefon: '+encodeURIComponent(quote.phone)+'%0ATalep: '+encodeURIComponent(quote.need)+'%0AKurulum yeri: '+encodeURIComponent(quote.place);say('Teşekkür ederim! Talebiniz hazır. Fiyatı Türk Elektronik yetkilisi belirleyip sizinle iletişime geçecektir. WhatsApp üzerinden göndermek için aşağıdaki bağlantıyı kullanabilirsiniz.');const a=document.createElement('a');a.href='https://wa.me/905325660641?text='+summary;a.target='_blank';a.rel='noopener';a.textContent='Teklif talebini WhatsApp’tan gönder';a.style.cssText='display:block;margin:0 14px 12px;padding:11px;background:#20b968;color:white;text-align:center;border-radius:12px;font-weight:800;font-size:13px;text-decoration:none';messages.appendChild(a);messages.scrollTop=messages.scrollHeight;return;
+  }
+  if(/fiyat|ücret|kaç para|ne kadar|fiyatı/.test(t)){say('Fiyatlar ürün seçimine, kamera sayısına ve kurulum ihtiyacına göre değişir. Yanlış bilgi vermemek için fiyat paylaşmıyorum. İsterseniz teklif talebinizi alıp yetkilimize iletebilirim.');say('Teklif almak ister misiniz? “Teklif al” yazabilirsiniz.');return;}
+  if(/teklif|satın|almak ist|sipariş/.test(t)){startQuote();return;}
+  if(/montaj|kurulum|takıl|tesisat/.test(t)){say('Kamera sistemleri için montaj ve kurulum talebinizi alabiliriz. Kaç kamera düşündüğünüzü ve kurulumun ev, iş yeri veya fabrikada mı olacağını belirtirseniz size uygun yönlendirme yapabilirim. Dilerseniz “Teklif al” yazarak talep oluşturabilirsiniz.');return;}
+  if(/arıza|çalışm|görüntü|bağlantı|kayıt yapm|teknik|destek/.test(t)){say('Teknik destek için öncelikle cihazınızın türünü (DVR, NVR veya kamera), yaşadığınız sorunu ve mümkünse hata mesajını belirtin. Uzaktan çözülemeyen durumlarda teknik ekibe yönlendirebiliriz.');return;}
+  if(/dvr|nvr|kayıt cihaz/.test(t)){say('DVR ve NVR kayıt cihazları, kamera sistemlerinin görüntülerini kaydetmek ve yönetmek için kullanılır. Uygun cihazı belirlemek için kamera sayısı ve kamera türü önemlidir. İsterseniz teklif talebi oluşturalım.');return;}
+  if(/kamera|güvenlik|alarm|ev|iş yeri|fabrika/.test(t)){say('Türk Elektronik olarak kamera ve güvenlik sistemleri, kayıt cihazları, alarm çözümleri ile montaj ve kurulum konularında yardımcı oluyoruz. İhtiyacınızı biraz anlatabilir veya teklif talebi oluşturabilirsiniz. Fiyatı yetkilimiz belirler.');return;}
+  if(/insan|yetkili|ömer|ara|whatsapp|telefon/.test(t)){say('Yetkilimizle doğrudan görüşmek için 0532 566 06 41 numarasından WhatsApp veya telefon yoluyla iletişime geçebilirsiniz.');return;}
+  say('Ben Türk Elektronik’in otomatik destek asistanıyım; yalnızca kamera ve güvenlik sistemleri, DVR/NVR, montaj, kurulum ve teknik destek konularında yardımcı olabilirim. İsterseniz teklif talebinizi yetkilimize iletebilirim.');
+ }
+ function send(text){const v=(text||'').trim();if(!v)return;say(v,'user');input.value='';answer(v);}
+ form.addEventListener('submit',e=>{e.preventDefault();send(input.value);});quick.addEventListener('click',e=>{const b=e.target.closest('button[data-msg]');if(b)send(b.dataset.msg);});
+})();
+</script>
+
 </body></html>
